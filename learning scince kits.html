@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Science Kits - Interactive Electronics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .circuit-board { background-color: #0f172a; background-image: radial-gradient(#1e293b 2px, transparent 2px); background-size: 24px 24px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800" style="background-color: #1e293b;">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2 text-indigo-600 font-bold text-xl">
+                <i data-lucide="cpu" class="w-8 h-8"></i>
+                <span>Learning Science Kits</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium text-slate-600">
+                <a href="#explore" class="hover:text-indigo-600 transition">Explore Components</a>
+                <a href="#sandbox" class="hover:text-indigo-600 transition">Circuit Sandbox</a>
+                <a href="#quiz" class="hover:text-indigo-600 transition">Knowledge Check</a>
+            </div>
+            <button class="bg-indigo-600 text-white px-5 py-2 rounded-full font-medium hover:bg-indigo-700 transition shadow-md shadow-indigo-100">
+                Get a Physical Kit
+            </button>
+        </div>
+    </nav>
+
+    <header class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+            <span class="bg-indigo-50 text-indigo-700 font-semibold px-4 py-1.5 rounded-full text-sm inline-block">
+                ⚡ Hands-on Electronics for Beginners
+            </span>
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900 leading-tight" style="color: aliceblue;">
+                Master Electronics Without the Fear of Sparks!
+            </h1>
+            <p class="text-lg text-slate-600">
+                Welcome to the digital companion for your Learning Science Kits. Click, build, and experiment with virtual electronics components before wiring up the real thing.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#explore" class="bg-slate-900 text-white px-6 py-3 rounded-xl font-medium hover:bg-slate-800 transition">Start Learning</a>
+                <a href="#sandbox" class="bg-white border border-slate-200 text-slate-700 px-6 py-3 rounded-xl font-medium hover:bg-slate-50 transition flex items-center gap-2">
+                    <i data-lucide="play" class="w-4 h-4"></i> Try the Sandbox
+                </a>
+            </div>
+        </div>
+        <div class="relative flex justify-center">
+            <div class="w-72 h-72 md:w-96 md:h-96 bg-indigo-100 rounded-full absolute -z-10 blur-3xl opacity-60"></div>
+            <div class="bg-white border border-slate-100 p-6 rounded-2xl shadow-xl w-full max-w-sm transform rotate-2 hover:rotate-0 transition duration-300">
+                <div class="bg-emerald-50 text-emerald-700 p-4 rounded-xl flex items-center justify-between mb-4">
+                    <span class="font-bold text-sm tracking-wide">BATTERY POWER</span>
+                    <i data-lucide="battery-charging" class="w-6 h-6 animate-pulse"></i>
+                </div>
+                <div class="h-32 bg-slate-900 rounded-xl mb-4 flex items-center justify-center text-emerald-400 font-mono text-xl border-2 border-emerald-500 shadow-inner">
+                    [ Current: 9.0V ]
+                </div>
+                <p class="text-sm font-medium text-slate-500 text-center">Your learning adventure starts here!</p>
+            </div>
+        </div>
+    </header>
+
+    <section id="explore" class="bg-white py-16 border-t border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <h2 class="text-3xl font-bold text-slate-900">Meet Your Components</h2>
+                <p class="text-slate-600">Click on any electronic part below to reveal its secret superpower, how it behaves, and its symbol!</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div onclick="selectComponent('resistor')" id="card-resistor" class="component-card cursor-pointer border-2 border-indigo-600 bg-indigo-50/50 p-6 rounded-2xl transition duration-200 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500 text-white flex items-center justify-center mb-4 shadow-md shadow-indigo-200">
+                        <i data-lucide="activity"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Resistor</h3>
+                    <p class="text-slate-600 text-sm">The Traffic Cop of the circuit. It slows down electrical current.</p>
+                </div>
+
+                <div onclick="selectComponent('led')" id="card-led" class="component-card cursor-pointer border-2 border-slate-100 bg-white p-6 rounded-2xl transition duration-200 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center mb-4 shadow-md shadow-amber-200">
+                        <i data-lucide="lightbulb"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">LED</h3>
+                    <p class="text-slate-600 text-sm">Light Emitting Diode. It glows bright when current flows right!</p>
+                </div>
+                 
+                <div onclick="selectComponent('capacitor')" id="card-capacitor" class="component-card cursor-pointer border-2 border-slate-100 bg-white p-6 rounded-2xl transition duration-200 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500 text-white flex items-center justify-center mb-4 shadow-md shadow-sky-200">
+                        <i data-lucide="battery"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Capacitor</h3>
+                    <p class="text-slate-600 text-sm">The Temporary Battery. It saves up energy and releases it quickly.</p>
+                </div>
+            </div>
+
+            <div id="details-panel" class="mt-8 bg-slate-900 text-white p-8 rounded-2xl grid md:grid-cols-2 gap-8 items-center min-h-[250px]">
+                <div class="space-y-4">
+                    <span class="text-indigo-400 font-mono uppercase tracking-wider text-sm font-bold" id="comp-type">Component Focus</span>
+                    <h3 class="text-2xl font-bold" id="comp-title">Resistor</h3>
+                    <p class="text-slate-300" id="comp-desc">The Traffic Cop of the circuit. It slows down electrical current to make sure fragile components like LEDs don't burn out from getting too much power.</p>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 flex flex-col justify-between h-full">
+                    <div>
+                        <span class="text-xs text-slate-400 font-bold block mb-2">SCHEMATIC SYMBOL</span>
+                        <div class="h-20 flex items-center justify-center border border-dashed border-slate-600 rounded bg-slate-900/50 text-indigo-300 font-mono text-lg" id="comp-symbol">
+                            -/\/\/\-
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-700 text-xs text-slate-400" id="comp-fun-fact">
+                        💡 <strong>Fun Fact:</strong> Without resistors, your smartphones would overheat and break within seconds!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sandbox" class="py-16 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <h2 class="text-3xl font-bold text-slate-900">Virtual Circuit Sandbox</h2>
+                <p class="text-slate-600">Can you make the lightbulb glow? Toggle the switches to complete the path for electricity!</p>
+            </div>
+
+            <div class="circuit-board p-8 rounded-3xl shadow-xl border-4 border-slate-700 max-w-2xl mx-auto">
+                <div class="grid grid-cols-3 gap-4 items-center text-center">
+                    
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-emerald-500/30 text-emerald-400 flex flex-col items-center">
+                        <i data-lucide="zap" class="w-8 h-8 mb-2"></i>
+                        <span class="font-bold text-sm">9V Battery</span>
+                        <span class="text-xs text-slate-400">Power Source</span>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center py-4">
+                        <span class="text-xs text-slate-400 font-mono mb-2">SWITCH</span>
+                        <button onclick="toggleSwitch()" id="switch-btn" class="w-16 h-8 bg-rose-500 rounded-full p-1 transition duration-200 focus:outline-none shadow-inner flex items-center justify-start">
+                            <div class="w-6 h-6 bg-white rounded-full shadow-md"></div>
+                        </button>
+                        <span id="switch-status" class="text-xs font-bold text-rose-400 mt-2 uppercase tracking-wide">Open (Off)</span>
+                    </div>
+
+                    <div id="sandbox-led" class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 text-slate-500 flex flex-col items-center transition duration-300">
+                        <i data-lucide="lightbulb" id="sandbox-led-icon" class="w-8 h-8 mb-2 transition duration-300"></i>
+                        <span class="font-bold text-sm" id="sandbox-led-text">LED Light</span>
+                        <span class="text-xs text-slate-400" id="sandbox-led-sub">No Flow</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-800 flex justify-between text-xs text-slate-500 font-mono">
+                    <span>⚡ Circuit Loop: <strong id="loop-status" class="text-rose-400">Broken</strong></span>
+                    <span>Status: <strong id="current-status" class="text-slate-400">0 mA</strong></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="py-16 bg-white border-t border-slate-100">
+        <div class="max-w-2xl mx-auto px-4">
+            <div class="text-center mb-8 space-y-3">
+                <h2 class="text-3xl font-bold text-slate-900">Test Your Knowledge</h2>
+                <p class="text-slate-600">Earn your Junior Electronics Engineer badge!</p>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xs font-bold tracking-wider text-indigo-600 uppercase">Question 1 of 2</span>
+                    <span class="text-sm font-semibold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full" id="score-counter">Score: 0</span>
+                </div>
+                
+                <h3 class="text-lg font-bold text-slate-900 mb-6" id="quiz-question">Which component acts like a traffic cop to slow down electric current?</h3>
+                
+                <div class="space-y-3" id="quiz-options">
+                    <button onclick="checkAnswer(this, true)" class="w-full text-left p-4 bg-white border border-slate-200 rounded-xl hover:border-indigo-500 hover:bg-indigo-50/30 transition font-medium">
+                        A. Resistor
+                    </button>
+                    <button onclick="checkAnswer(this, false)" class="w-full text-left p-4 bg-white border border-slate-200 rounded-xl hover:border-indigo-500 hover:bg-indigo-50/30 transition font-medium">
+                        B. LED
+                    </button>
+                    <button onclick="checkAnswer(this, false)" class="w-full text-left p-4 bg-white border border-slate-200 rounded-xl hover:border-indigo-500 hover:bg-indigo-50/30 transition font-medium">
+                        C. Capacitor
+                    </button>
+                </div>
+
+                <div id="quiz-feedback" class="mt-6 p-4 rounded-xl hidden text-sm font-medium"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 text-center text-sm border-t border-slate-800">
+        <p>&copy; 2026 Learning Science Kits Inc. Designing tomorrow's engineers today.</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Component Explorer Data & Switcher
+        const components = {
+            resistor: {
+                title: 'Resistor',
+                type: 'Current Limiter',
+                desc: "The Traffic Cop of the circuit. It slows down electrical current to make sure fragile components like LEDs don't burn out from getting too much power.",
+                symbol: '-/\/\/\-',
+                fact: '💡 Fun Fact: Without resistors, your smartphones would overheat and break within seconds!'
+            },
+            led: {
+                title: 'LED (Light Emitting Diode)',
+                type: 'Light Source',
+                desc: 'A tiny, super-efficient lightbulb that only lets electricity pass through it in one direction. When electricity finds its way through, it shines bright!',
+                symbol: '-->|- [Glows]',
+                fact: '💡 Fun Fact: LEDs use up to 90% less energy than old school household lightbulbs!'
+            },
+            capacitor: {
+                title: 'Capacitor',
+                type: 'Energy Storage',
+                desc: 'Think of a capacitor like a tiny rechargeable water balloon. It fills up with electrical energy and dumps it out all at once when needed.',
+                symbol: '---| |---',
+                fact: '💡 Fun Fact: The camera flash on phone cameras uses a capacitor to create that sudden burst of bright light!'
+            }
+        };
+
+        function selectComponent(key) {
+            // Reset all card styles
+            document.querySelectorAll('.component-card').forEach(card => {
+                card.classList.remove('border-indigo-600', 'bg-indigo-50/50');
+                card.classList.add('border-slate-100', 'bg-white');
+            });
+            // Active current card style
+            const activeCard = document.getElementById(`card-${key}`);
+            activeCard.classList.remove('border-slate-100', 'bg-white');
+            activeCard.classList.add('border-indigo-600', 'bg-indigo-50/50');
+
+            // Update Panel Text
+            document.getElementById('comp-type').innerText = components[key].type;
+            document.getElementById('comp-title').innerText = components[key].title;
+            document.getElementById('comp-desc').innerText = components[key].desc;
+            document.getElementById('comp-symbol').innerText = components[key].symbol;
+            document.getElementById('comp-fun-fact').innerHTML = components[key].fact;
+        }
+
+        // 2. Sandbox Toggle Logic
+        let switchIsOn = false;
+        function toggleSwitch() {
+            switchIsOn = !switchIsOn;
+            const btn = document.getElementById('switch-btn');
+            const statusText = document.getElementById('switch-status');
+            const ledBox = document.getElementById('sandbox-led');
+            const ledIcon = document.getElementById('sandbox-led-icon');
+            const ledText = document.getElementById('sandbox-led-text');
+            const ledSub = document.getElementById('sandbox-led-sub');
+            const loopStatus = document.getElementById('loop-status');
+            const currentStatus = document.getElementById('current-status');
+
+            if (switchIsOn) {
+                // Switch UI On
+                btn.className = "w-16 h-8 bg-emerald-500 rounded-full p-1 transition duration-200 focus:outline-none shadow-inner flex items-center justify-end";
+                statusText.innerText = "Closed (On)";
+                statusText.className = "text-xs font-bold text-emerald-400 mt-2 uppercase tracking-wide";
+
+                // LED Activated UI
+                ledBox.className = "bg-amber-500/20 p-4 rounded-xl border border-amber-500 text-amber-400 flex flex-col items-center shadow-lg shadow-amber-500/10 transition duration-300";
+                ledIcon.className = "w-8 h-8 mb-2 text-amber-400 animate-pulse transition duration-300";
+                ledText.className = "font-bold text-sm text-amber-200";
+                ledSub.innerText = "Glowing Bright!";
+                ledSub.className = "text-xs text-amber-300";
+
+                // Stats
+                loopStatus.innerText = "Complete";
+                loopStatus.className = "text-emerald-400";
+                currentStatus.innerText = "20 mA";
+                currentStatus.className = "text-emerald-400";
+            } else {
+                // Switch UI Off
+                btn.className = "w-16 h-8 bg-rose-500 rounded-full p-1 transition duration-200 focus:outline-none shadow-inner flex items-center justify-start";
+                statusText.innerText = "Open (Off)";
+                statusText.className = "text-xs font-bold text-rose-400 mt-2 uppercase tracking-wide";
+
+                // LED Deactivated UI
+                ledBox.className = "bg-slate-800/80 p-4 rounded-xl border border-slate-700 text-slate-500 flex flex-col items-center transition duration-300";
+                ledIcon.className = "w-8 h-8 mb-2 text-slate-500 transition duration-300";
+                ledText.className = "font-bold text-sm text-slate-400";
+                ledSub.innerText = "No Flow";
+                ledSub.className = "text-xs text-slate-500";
+
+                // Stats
+                loopStatus.innerText = "Broken";
+                loopStatus.className = "text-rose-400";
+                currentStatus.innerText = "0 mA";
+                currentStatus.className = "text-slate-400";
+            }
+        }
+
+        // 3. Simple Quiz Logic
+        let score = 0;
+        let answered = false;
+
+        function checkAnswer(buttonElement, isCorrect) {
+            if (answered) return; // Prevent multiple clicks
+            
+            answered = true;
+            const feedback = document.getElementById('quiz-feedback');
+            
+            if (isCorrect) {
+                score += 10;
+                document.getElementById('score-counter').innerText = `Score: ${score}`;
+                buttonElement.className = "w-full text-left p-4 bg-emerald-50 border-2 border-emerald-500 rounded-xl font-medium text-emerald-800 flex justify-between items-center";
+                buttonElement.innerHTML += " <span>✅ Correct!</span>";
+                
+                feedback.className = "mt-6 p-4 rounded-xl bg-emerald-50 text-emerald-800 font-medium block";
+                feedback.innerText = "Awesome job! Resistors protect circuits by dropping voltage and limiting current flow.";
+            } else {
+                buttonElement.className = "w-full text-left p-4 bg-rose-50 border-2 border-rose-500 rounded-xl font-medium text-rose-800 flex justify-between items-center";
+                buttonElement.innerHTML += " <span>❌ Try again!</span>";
+                
+                feedback.className = "mt-6 p-4 rounded-xl bg-rose-50 text-rose-800 font-medium block";
+                feedback.innerText = "Not quite. Remember, the Resistor works like a barrier or narrow pipe to safely slow things down.";
+            }
+        }
+    </script>
+</body>
+</html>
